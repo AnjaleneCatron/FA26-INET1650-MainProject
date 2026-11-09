@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tip Calculator</title>
+  <link href="/style.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+  <div id="calcWrap">
+    <form>
+
+      <div itemprop="name" class="calcTitle">Tip Calculator</div>
+
+      <div class="calcInputs">
+        <div class="table">
+
+          <div class="row">
+            <div class="cell textRight">
+              <label for="price">Bill Amount $ </label>
+            </div>
+            <div class="cell alignCenter">
+              <input name="price" id="price" class="number" placeholder="amount">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="cell textRight">
+              <label for="percentage">Tip %</label>
+            </div>
+            <div class="cell plus-minus-button-container alignCenter">
+              <button class="minusButtonDecrease" type="button"
+                onclick="tip(-1)">−</button>
+
+              <input name="percentage" id="percentage"
+                class="number" value="18" type="text" required>
+
+              <button class="plusButtonIncrease" type="button"
+                onclick="tip(1)">+</button>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="cell textRight">
+              <label for="people">Split the Bill?
+                <br>
+                <span class="note small">number of people</span>
+              </label>
+            </div>
+            <div class="cell plus-minus-button-container alignCenter">
+              <button class="minusButtonDecrease" type="button"
+                onclick="split(-1)">−</button>
+
+              <input name="people" id="people" value="1"
+                type="text" class="number" inputmode="numeric">
+
+              <button class="plusButtonIncrease" type="button"
+                onclick="split(1)">+</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="calcButton" id="actionCalculate">
+        <button class="btn" type="button"
+          onclick="calculateTip()">Calculate</button>
+      </div>
+
+      <div class="calcButton" id="actionClear">
+        <button class="btn" type="button"
+          onclick="resetCalculator()">Clear</button>
+      </div>
+
+      <div class="clearBoth"></div>
+
+      <div id="calcAmounts">
+        Amounts:
+        <br>
+
+        <div id="amount">
+          <div class="table">
+
+            <div class="row">
+              <div class="cell textRight">Tip Total:</div>
+              <div class="cell textRight number" id="tipTotal">
+                $ 0.00
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="cell textRight">Total (Bill + Tip):</div>
+              <div class="cell textRight number" id="billTipTotal">
+                $ 0.00
+              </div>
+            </div>
+
+          </div>
+          <br>
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+<script>
+
+function tip(amount) {
+
+  let percentage = parseInt(
+    document.getElementById('percentage').value
+  );
+
+  if (isNaN(percentage)) {
+    percentage = 0;
+  }
+
+  percentage = percentage + amount;
+
+  if (percentage < 0) {
+    percentage = 0;
+  }
+
+  document.getElementById('percentage').value = percentage;
+}
+
+
+function split(amount) {
+
+  let people = parseInt(
+    document.getElementById('people').value
+  );
+
+  if (isNaN(people) || people < 1) {
+    people = 1;
+  }
+
+  people = people + amount;
+
+  if (people < 1) {
+    people = 1;
+  }
+
+  document.getElementById('people').value = people;
+}
+
+
+function calculateTip() {
+
+  
+  let price = parseFloat(
+    document.getElementById('price').value
+  );
+
+  
+  let percentage = parseFloat(
+    document.getElementById('percentage').value
+  );
+
+  
+  if (isNaN(price) || price <= 0) {
+    alert("Please enter a valid bill amount.");
+    return;
+  }
+
+  
+  if (isNaN(percentage) || percentage < 0) {
+    alert("Please enter a valid tip percentage.");
+    return;
+  }
+
+  
+  let tipTotal = price * (percentage / 100);
+
+
+  let billTipTotal = price + tipTotal;
+
+  document.getElementById('tipTotal').innerHTML =
+    "$ " + tipTotal.toFixed(2);
+
+
+  document.getElementById('billTipTotal').innerHTML =
+    "$ " + billTipTotal.toFixed(2);
+}
+
+
+function resetCalculator() {
+
+  document.getElementById('price').value = "";
+
+  document.getElementById('percentage').value = 18;
+
+  document.getElementById('people').value = 1;
+
+  document.getElementById('tipTotal').innerHTML = "$ 0.00";
+
+  document.getElementById('billTipTotal').innerHTML = "$ 0.00";
+}
+
+</script>
+
+</body>
+</html>
